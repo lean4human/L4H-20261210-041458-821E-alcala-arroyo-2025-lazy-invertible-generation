@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The trivial group and infinite groups are admitted. Binary and infinite alphabets are admitted.",
+      "clause": "domains",
+      "conclusion": "The generation assertion has exactly the group and alphabet scope of the paper’s setup and Problem 2.",
+      "definitions": "Group G supplies multiplication and identity. Nontrivial A asserts the existence of two distinct symbols.",
+      "dependencies": "The arXiv v3 introduction specifies a group universe, and the beginning of Section 2 specifies two different symbols.",
+      "hypotheses": "The alphabet is a type with distinct symbols, and the automaton variable is subject to IsCA.",
+      "nonvacuity": "The trivial group with a binary alphabet supplies instances of the domain, including the identity automaton.",
+      "quantifiers": "Every group G and every alphabet A with at least two symbols are quantified before the map T.",
+      "scope_and_credit": "The authors pose the question in this domain. The cited TrureTuring claim additionally requires a finite alphabet.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cellular-automaton definition admits an empty neighborhood. The identity is represented using the singleton containing e.",
+      "clause": "cellular-automaton",
+      "conclusion": "The output at g applies the local map to s ↦ x(sg), the restriction of the right shift from page 1.",
+      "definitions": "A configuration is a function from G to A. A pattern assigns a symbol to each element of the finite subset S.",
+      "dependencies": "Page 1 defines the finite neighborhood, local map and shift. Lean uses the finset subtype for local coordinates.",
+      "hypotheses": "The witnesses are S : Finset G and a rule from S → A to A. No choice of rule depends on x or g.",
+      "nonvacuity": "A fixed symbol gives a constant rule, and the center evaluation on the singleton neighborhood gives the identity.",
+      "quantifiers": "For each map T, one finite neighborhood and one local map must work for every configuration and every group element.",
+      "scope_and_credit": "This formalizes the source’s local-rule definition over a group, using the same order of group multiplication.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton neighborhood is permitted. A rule that always returns the center fails the active-pattern requirement.",
+      "clause": "lazy-automaton",
+      "conclusion": "At p the rule writes a different symbol. Every other local pattern returns its center value.",
+      "definitions": "The center is the subtype element ⟨1, he⟩. The active pattern is the unique argument at which the rule changes the center symbol.",
+      "dependencies": "Page 1 and Definition 1 on page 3 give the equivalence and the center condition. Lean includes the shared local equation.",
+      "hypotheses": "The finite neighborhood contains e, and the same rule witnesses the global cellular-automaton equation at all x and g.",
+      "nonvacuity": "On the singleton neighborhood of a binary alphabet, a rule can change one center value and preserve the other.",
+      "quantifiers": "There exist a neighborhood, local rule and active pattern. The equivalence holds for every pattern on that same neighborhood.",
+      "scope_and_credit": "Laziness concerns the existence of a suitable local description, as stated by Alcalá-Arroyo and Castillo-Ramirez.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity is an invertible cellular automaton and is its own inverse.",
+      "clause": "invertible-automaton",
+      "conclusion": "These two equalities make T a unit in the monoid of cellular automata described on pages 12 and 13.",
+      "definitions": "Multiplication of Function.End is composition, and its unit is the identity map on configurations.",
+      "dependencies": "The source introduces the composition monoid and ICA on pages 12 and 13. Lean uses its ambient endomorphism monoid.",
+      "hypotheses": "Both T and T′ satisfy IsCA, and the two product equalities are required on the complete configuration space.",
+      "nonvacuity": "The identity witnesses membership in the units for all groups and alphabets admitted by the statement.",
+      "quantifiers": "For a given cellular automaton T, the predicate requires one cellular automaton T′ as a two-sided inverse.",
+      "scope_and_credit": "The predicate follows the authors’ group of invertible cellular automata and explicitly requires a local inverse.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity belongs to every submonoid, including the closure of an empty set of generators.",
+      "clause": "generated-submonoid",
+      "conclusion": "The closure formed in Function.End consists of the same functions as the generated submonoid formed inside CA.",
+      "definitions": "Submonoid.closure is the least submonoid containing the union of the two specified sets of generators.",
+      "dependencies": "Page 13 defines ⟨C⟩. The identity is local, and a composition of local rules has a finite product neighborhood.",
+      "hypotheses": "Both predicates imply IsCA. The ambient Function.End contains the composition submonoid of all cellular automata.",
+      "nonvacuity": "The least submonoid contains every generator, and the identity is also available independently of any generator.",
+      "quantifiers": "For each group and alphabet, the closure is taken on the set of all invertible or lazy cellular automata.",
+      "scope_and_credit": "The generator sets are the paper’s ICA and L. This clause concerns the operation of generating a submonoid.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target admits the trivial group and the smallest allowed alphabet. The closure also contains the identity.",
+      "clause": "generation-equality",
+      "conclusion": "Lean asserts the inclusion of CA in the generated submonoid. The reverse inclusion follows from closure of CA under composition and identity.",
+      "definitions": "The union of the sets defined by IsInvertibleCA and IsLazy is the right-hand generating set of Problem 2.",
+      "dependencies": "Problem 2 on page 13 displays the equality. The preceding discussion supplies composition closure and the unit convention.",
+      "hypotheses": "The implication starts with T being a cellular automaton and uses the same group and alphabet for all generators.",
+      "nonvacuity": "The identity makes each CA monoid inhabited, and the fixed binary counterexample gives a concrete instance where the equality fails.",
+      "quantifiers": "For every group, nontrivial alphabet and endomorphism T, IsCA T implies membership in the generated submonoid.",
+      "scope_and_credit": "The registered proposition is the positive equality posed by the authors. The fixed TrureTuring result proves its negation via a finite alphabet.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty product is the identity, and a one-factor product may be any generator.",
+      "clause": "finite-composition",
+      "conclusion": "The finite-composition reading in the paragraph after Problem 2 is equivalent to the closure-membership conclusion.",
+      "definitions": "Membership in the generated submonoid means a finite product of elements of the union in the composition monoid.",
+      "dependencies": "Page 13 restates the equality in composition language. Submonoid closure implements finite multiplication and the identity.",
+      "hypotheses": "Each factor is an invertible cellular automaton or a lazy cellular automaton, on the same configuration space.",
+      "nonvacuity": "The identity has the empty representation, and each specified generator has a one-factor representation.",
+      "quantifiers": "The finite-composition assertion applies separately to every cellular automaton for a given group and alphabet.",
+      "scope_and_credit": "The authors also pose two descriptions of generated submonoids after the equality. Those are independently answerable questions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "37c7b3efa689b8ead2e114802a46fa478ec7cfcae1f85431511619c8ce12c3f4",
+  "repository": "lean4human/L4H-20261210-041458-821E-alcala-arroyo-2025-lazy-invertible-generation",
+  "reviewer_operation": "site-review-aOGSQFI2GriTN1YjyyymnyeiEBywzFJnCcI0Ve0-uko",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The introduction and Definition 1 account for local rules, the right shift and the unique active transition. The opening of Section 2 supplies alphabet nontriviality. Pages 12–13 give composition, units and submonoid generation. The displayed equality and its finite-composition restatement are covered because the cellular automata themselves form a submonoid containing both kinds of generators. Problem 1 and the two conditional descriptions following the equality are separate source questions.",
+  "source_digest": "d9d0ab39405fb37324d8193d65e3a6247b87d7f1da66e0a18bd585bb92849d92",
+  "target_id": "proposition"
+}
